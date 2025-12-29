@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>digital-marketing-course-in-hyderabad</title>
+    <link rel="icon" href="images/logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#0057A0',
+                        'primary-hover': '#0073CC',
+                        'primary-foreground': 'hsl(0, 0%, 100%)',
+                        'background': 'hsl(0, 0%, 100%)',
+                        'foreground': 'hsl(222, 47%, 11%)',
+                        'muted': 'hsl(214, 100%, 95%)',
+                        'muted-foreground': 'hsl(215, 16%, 37%)',
+                        'card': 'hsl(0, 0%, 100%)',
+                        'card-foreground': 'hsl(222, 47%, 11%)',
+                        'border': 'hsl(220, 13%, 91%)',
+                        'destructive': 'hsl(0, 84%, 60%)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: hsl(0, 0%, 100%);
+            color: hsl(222, 47%, 11%);
+
+        /* ===== BLUJAY BRAND COLOR #0057A0 ===== */
+        :root {
+            --blujay-primary: #0057A0;
+            --blujay-primary-hover: #00447C;
+            --blujay-light: #E6F1FB;
+            --blujay-dark: #00345E;
+        }
+
+        /* Premium Navbar */
+        .nav-glass {
+            backdrop-filter: blur(14px);
+            background: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .nav-glass.scrolled {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Desktop Dropdown */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-toggle {
+            display: flex; align-items: center; gap: 6px; cursor: pointer;
+            transition: all 0.25s ease; background: none; border: none; padding: 0;
+        }
+        .dropdown-toggle i.chevron {
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 9px;
+        }
+        .dropdown:hover .dropdown-toggle,
+        .dropdown.active .dropdown-toggle { color: var(--blujay-primary) !important; }
+        .dropdown:hover .dropdown-toggle i.chevron,
+        .dropdown.active .dropdown-toggle i.chevron { transform: rotate(180deg); }
+
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 14px); left: 50%;
+            transform: translateX(-50%) translateY(-10px); min-width: 240px;
+            background: #ffffff; border-radius: 14px;
+            box-shadow: 0 22px 60px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.04);
+            opacity: 0; visibility: hidden;
+            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000; padding: 10px;
+        }
+        .dropdown:hover .dropdown-menu,
+        .dropdown.active .dropdown-menu {
+            opacity: 1; visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: flex; align-items: center; padding: 11px 14px;
+            color: #111827; text-decoration: none; font-size: 13px;
+            font-weight: 500; transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 10px; margin-bottom: 4px; position: relative;
+        }
+        .dropdown-menu a:last-child { margin-bottom: 0; }
+        .dropdown-menu a i {
+            margin-right: 10px; font-size: 13px; width: 18px;
+            text-align: center; color: var(--blujay-primary); opacity: 0.9;
+        }
+        .dropdown-menu a:hover {
+            background: var(--blujay-primary); color: #ffffff;
+            padding-left: 18px; transform: translateX(2px);
+        }
+        .dropdown-menu a:hover i { color: #ffffff; }
+
+        /* Mobile Dropdowns */
+        .mobile-dropdown-wrapper { border-bottom: 1px solid #e5e7eb; padding: 0; }
+        .mobile-dropdown-toggle {
+            width: 100%; display: flex; justify-content: space-between;
+            align-items: center; cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: none; border: none; text-align: left;
+            padding: 10px 0; user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .mobile-dropdown-toggle i.arrow {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 9px; color: #9ca3af;
+        }
+        .mobile-dropdown-toggle.active i.arrow {
+            transform: rotate(180deg); color: var(--blujay-primary);
+        }
+        .mobile-dropdown-toggle.active {
+            color: var(--blujay-primary); font-weight: 600;
+        }
+
+        .mobile-dropdown-content {
+            display: grid; grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-dropdown-content.active { grid-template-rows: 1fr; }
+        .mobile-dropdown-inner { overflow: hidden; min-height: 0; }
+        .mobile-dropdown-content.active .mobile-dropdown-inner {
+            padding: 8px 3px 10px 3px;
+        }
+
+        .mobile-dropdown-content a {
+            display: flex; align-items: center; padding: 8px 12px;
+            color: #374151; background: #ffffff; margin-bottom: 5px;
+            border-radius: 8px; font-size: 12.5px; font-weight: 500;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none; border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            user-select: none; -webkit-tap-highlight-color: transparent;
+        }
+        .mobile-dropdown-content a:last-child { margin-bottom: 0; }
+        .mobile-dropdown-content a i {
+            margin-right: 9px; font-size: 11px; width: 14px;
+            text-align: center; opacity: 0.8; color: var(--blujay-primary);
+        }
+        .mobile-dropdown-content a:active {
+            background: var(--blujay-primary) !important;
+            color: #ffffff !important;
+            border-color: var(--blujay-primary) !important;
+            transform: scale(0.97);
+        }
+        .mobile-dropdown-content a:active i { opacity: 1; color: #ffffff; }
+
+        #mobile-menu { backdrop-filter: blur(10px); }
+        body.mobile-menu-open { overflow: hidden; position: fixed; width: 100%; }
+
+        /* Navbar specific color overrides - Request Callback & Dropdown Hovers use #1D5D7F */
+        nav .bg-blue-600 { background-color: #1D5D7F !important; }
+        nav .hover\:bg-blue-700:hover { background-color: #144A66 !important; }
+        nav .border-blue-600 { border-color: #1D5D7F !important; }
+        nav .text-blue-600 { color: #1D5D7F !important; }
+        nav .hover\:bg-blue-50:hover { background-color: rgba(29, 93, 127, 0.05) !important; }
+        nav .dropdown-toggle:hover { color: #1D5D7F !important; }
+        nav .dropdown.active .dropdown-toggle { color: #1D5D7F !important; }
+        nav .dropdown-menu a:hover { background: #1D5D7F !important; }
+        nav .dropdown-menu a i { color: #1D5D7F !important; }
+
+        /* Callback Modal Styles */
+        #callbackModal {
+            transition: opacity 0.3s ease;
+        }
+
+        #callbackModal.flex {
+            animation: fadeInModal 0.3s ease-out;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            animation: slideUpModal 0.3s ease-out;
+        }
+
+        @keyframes slideUpModal {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (max-width: 767px) {
+            #callbackModal {
+                align-items: flex-end;
+            }
+            .modal-content {
+                max-height: 90vh;
+            }
+        }
+
+        /* Service Custom Dropdown Styling */
+        .service-dropdown-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .service-dropdown-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            border: 2px solid #d1d5db;
+            border-radius: 10px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        @media (min-width: 1024px) {
+            .service-dropdown-trigger {
+                padding: 11px 18px;
+                font-size: 14px;
+            }
+        }
+
+        .service-dropdown-trigger:hover {
+            border-color: #1D5D7F;
+            background-color: #f8fafc;
+        }
+
+        .service-dropdown-trigger.active {
+            border-color: #1D5D7F;
+            box-shadow: 0 0 0 3px rgba(29, 93, 127, 0.1);
+        }
+
+        .service-dropdown-trigger .placeholder {
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        .service-dropdown-trigger .selected-text {
+            color: #111827;
+            font-weight: 500;
+        }
+
+        .service-dropdown-trigger i.chevron {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 10px;
+            color: #6b7280;
+        }
+
+        .service-dropdown-trigger.active i.chevron {
+            transform: rotate(180deg);          
+        }
+
+        .service-dropdown-menu {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 22px 60px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.04);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10000;
+            padding: 10px;
+            max-height: none;
+            overflow: visible;
+        }
+
+        .service-dropdown-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .service-dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 11px 14px;
+            color: #111827;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 10px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .service-dropdown-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .service-dropdown-item i {
+            margin-right: 10px;
+            font-size: 13px;
+            width: 18px;
+            text-align: center;
+            color: #1D5D7F;
+            opacity: 0.9;
+        }
+
+        .service-dropdown-item:hover {
+            background: #1D5D7F;
+            color: #ffffff;
+            padding-left: 18px;
+            transform: translateX(2px);
+        }
+
+        .service-dropdown-item:hover i {
+            color: #ffffff;
+        }
+
+        .service-dropdown-item.selected {
+            background: #eff6ff;
+            color: #1D5D7F;
+            font-weight: 600;
+        }
+
+        .service-dropdown-item.selected:hover {
+            background: #1D5D7F;
+            color: #ffffff;
+        }
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #0057A0, #0073CC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-hero {
+            background: linear-gradient(135deg, hsl(214, 100%, 97%) 0%, hsl(0, 0%, 100%) 100%);
+        }
+
+        .section-padding {
+            padding: 3rem 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .section-padding {
+                padding: 5rem 1.5rem;
+            }
+        }
+
+        .btn-hero {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.75rem;
+            border-radius: 0.875rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            background: #0057A0;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 14px -2px rgba(0, 87, 160, 0.25);
+        }
+
+        .btn-hero:hover {
+            background: #0073CC;
+            box-shadow: 0 8px 20px -2px rgba(0, 87, 160, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .btn-hero-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.75rem;
+            border-radius: 0.875rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            background: transparent;
+            color: #0057A0;
+            border: 2px solid #0057A0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-hero-outline:hover {
+            background: rgba(0, 87, 160, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .shadow-card {
+            box-shadow: 0 4px 20px -4px rgba(0, 87, 160, 0.08);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px -4px rgba(0, 87, 160, 0.15);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, #0057A0 0%, #0073CC 100%);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        .decorative-blur {
+            filter: blur(100px);
+            opacity: 0.2;
+        }
+
+        .accordion-item {
+            background: hsl(0, 0%, 100%);
+            border: 1px solid hsl(220, 13%, 91%);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px -4px rgba(0, 87, 160, 0.08);
+            margin-bottom: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-trigger {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .accordion-trigger:hover {
+            background: rgba(0, 87, 160, 0.05);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0 1.25rem;
+        }
+
+        .accordion-content.active {
+            max-height: 500px;
+            padding: 0 1.25rem 1rem 1.25rem;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-icon.rotate {
+            transform: rotate(180deg);
+        }
+
+        /* Tools Scrolling Strip */
+        .tools-strip-wrapper {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            padding: 2rem 0;
+        }
+
+        .tools-strip-container {
+            display: flex;
+            gap: 2rem;
+            animation: scrollRightToLeft 10s linear infinite;
+        }
+
+        .tools-strip-container:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollRightToLeft {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .tool-card {
+            flex-shrink: 0;
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: 0 4px 20px -4px rgba(0, 87, 160, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 90px;
+            height: 75px;
+        }
+
+        .tool-card:hover {
+            transform: scale(0.95);
+            box-shadow: 0 2px 10px -2px rgba(0, 87, 160, 0.12);
+        }
+
+        .tool-card img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            filter: none;
+            transition: filter 0.3s ease;
+        }
+
+        .tool-card:hover img {
+            filter: grayscale(100%);
+        }
+
+        @media (max-width: 768px) {
+            .tools-strip-wrapper {
+                padding: 1.5rem 0;
+            }
+            .tools-strip-container {
+                gap: 1.5rem;
+            }
+            .tool-card {
+                min-width: 70px;
+                height: 60px;
+                padding: 0.75rem;
+            }
+            .tool-card img {
+                width: 32px;
+                height: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar - Improved Design with Scroll Effect -->
+<nav class="fixed w-full top-0 z-50 nav-glass" id="navbar">
+    <div class="px-4 lg:px-8">
+        <div class="flex justify-between items-center h-[60px] lg:h-[72px]">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center">
+                <img src="logo.png" alt="Blujay Technologies" class="h-9 lg:h-12 w-auto" loading="lazy">
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-8 ml-auto">
+                <!-- Courses Dropdown -->
+                <div class="dropdown">
+                    <button class="dropdown-toggle text-[13px] lg:text-[14px] font-medium text-gray-700 hover:text-blue-600 transition-colors">
+                        Offerings <i class="fas fa-chevron-down chevron"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="profilepushing.html"><i class="fas fa-code"></i>Profile Pushing</a>
+                        <a href="jobsupport.html"><i class="fas fa-layer-group"></i>Job support</a>
+                        <a href="courses.html"><i class="fab fa-java"></i>Recorded Courses</a>
+                        <a href="courses-online.html"><i class="fab fa-java"></i>Online Courses</a>
+                         
+                    </div>
+                </div>
+
+                <!-- Centres Dropdown -->
+                
+                   <div class="dropdown">
+                    <button class="dropdown-toggle text-[13px] lg:text-[14px] font-medium text-gray-700 hover:text-blue-600 transition-colors">
+                        Job Roadmaps <i class="fas fa-chevron-down chevron"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="jobroadmap.html"><i class="fas fa-briefcase"></i>5-Step Roadmap</a>
+                         
+                    </div>
+                </div>
+    
+
+                <!-- Jobs Dropdown -->
+                <div class="dropdown">
+                    <button class="dropdown-toggle text-[13px] lg:text-[14px] font-medium text-gray-700 hover:text-blue-600 transition-colors">
+                        Jobs <i class="fas fa-chevron-down chevron"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#"><i class="fas fa-briefcase"></i>Coming Soon!</a>
+                         
+                    </div>
+                </div>
+
+                <!-- More Dropdown -->
+                <div class="dropdown">
+                    <button class="dropdown-toggle text-[13px] lg:text-[14px] font-medium text-gray-700 hover:text-blue-600 transition-colors">
+                        More  <i class="fas fa-chevron-down chevron"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="aboutus.html"><i class="fas fa-info-circle"></i>About Us</a>
+                        <a href="blog.html"><i class="fas fa-blog"></i>Blog</a>
+                    </div>
+                </div>
+                
+
+                <a href="login.html" class="border-2 border-blue-600 text-blue-600 px-4 py-1.5 rounded-lg text-[12px] lg:text-[13px] font-semibold hover:bg-blue-50 transition-all">Login</a>
+                <button onclick="openCallbackModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-[12px] lg:text-[13px] font-semibold hover:bg-blue-700 transition-all flex items-center gap-2">
+                    <i class="fas fa-phone-alt text-[10px]"></i> Request Callback
+                </button>
+            </div>
+
+            <!-- Mobile: Hamburger -->
+            <div class="flex lg:hidden items-center">
+                <button id="mobile-toggle" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-all">
+                    <i class="fas fa-bars text-[20px] text-gray-900"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] transform translate-x-full transition-transform duration-300 lg:hidden" style="background-color: #ffffff !important;">
+        <div class="flex justify-between items-center h-[60px] px-4 border-b" style="background-color: #ffffff !important;">
+            <img src="logo.png" alt="Blujay Technologies" class="h-9" loading="lazy">
+            <button id="mobile-close" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-all">
+                <i class="fas fa-times text-[22px] text-gray-800"></i>
+            </button>
+        </div>
+
+        <div class="overflow-y-auto h-[calc(100vh-60px)]" style="background-color: #ffffff !important;">
+            <div class="px-4 py-4">
+                <div class="mobile-dropdown-wrapper">
+                    <button class="mobile-dropdown-toggle text-[14px] font-semibold text-gray-900" type="button">
+                        Offerings <i class="fas fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <div class="mobile-dropdown-inner">
+                        <a href="profilepushing.html"><i class="fas fa-code"></i>Profile Pushing</a>
+                        <a href="jobsupport.html"><i class="fas fa-layer-group"></i>Job support</a>
+                        <a href="courses.html"><i class="fab fa-java"></i>Recorded Courses</a>
+                        <a href="courses-online.html"><i class="fab fa-java"></i>Online Courses</a>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                 <div class="mobile-dropdown-wrapper">
+                    <button class="mobile-dropdown-toggle text-[14px] font-semibold text-gray-900" type="button">
+                        Job Roadmaps <i class="fas fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <div class="mobile-dropdown-inner">
+                            <a href="jobroadmap.html"><i class="fas fa-briefcase"></i>5-Step Roadmap</a>
+                             
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mobile-dropdown-wrapper">
+                    <button class="mobile-dropdown-toggle text-[14px] font-semibold text-gray-900" type="button">
+                        Jobs <i class="fas fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <div class="mobile-dropdown-inner">
+                            <a href="#browse-jobs"><i class="fas fa-briefcase"></i>Coming Soon!</a>
+                             
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mobile-dropdown-wrapper">
+                    <button class="mobile-dropdown-toggle text-[14px] font-medium text-gray-800" type="button">
+                        More <i class="fas fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <div class="mobile-dropdown-inner">
+                            <a href="aboutus.html"><i class="fas fa-info-circle"></i>About Us</a>
+                            <a href="blog.html"><i class="fas fa-blog"></i>Blog</a>
+                        </div>
+                    </div>
+                </div>
+
+                
+
+
+                <button onclick="openCallbackModal()" class="block w-full text-center bg-blue-600 text-white py-2.5 rounded-lg text-[13px] font-semibold mt-6 hover:bg-blue-700 transition-all shadow-md">
+                    Request Callback
+                </button>
+
+                <a href="login.html" class="block w-full text-center border-2 border-blue-600 text-blue-600 py-2.5 rounded-lg text-[13px] font-semibold mt-3 hover:bg-blue-50 transition-all">Login</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-20 md:pt-28 pb-16 md:pb-24 overflow-hidden gradient-hero">
+        <div class="absolute top-20 right-0 w-96 h-96 bg-primary rounded-full decorative-blur"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-primary rounded-full decorative-blur"></div>
+
+        <div class="container relative z-10">
+            <div class="grid lg:grid-cols-2 gap-10 items-center">
+                <div class="text-left">
+                    <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-5 animate-fade-in-up leading-tight">
+                        <span class="text-gradient">AI-Integrated</span> Full-Stack Digital Marketing Program
+                    </h1>
+
+                    <p class="text-lg md:text-xl font-semibold mb-3 animate-fade-in-up delay-100" style="color: hsl(222, 47%, 11%);">
+                        90-Day Training + 90-Day Real-World Internship
+                    </p>
+
+                    <p class="text-base mb-7 animate-fade-in-up delay-200" style="color: hsl(215, 16%, 37%);">
+                        Master strategy, analytics, paid media, SEO, AI systems, automation & CRO — not just tools.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3 mb-8 animate-fade-in-up delay-300">
+                        <a href="#download-section" class="btn-hero" onclick="event.preventDefault(); document.getElementById('download-section').scrollIntoView({behavior: 'smooth', block: 'center'});">
+                            <i class="fas fa-download"></i> Download Brochure
+                        </a>
+                        <button onclick="openCallbackModal()" class="btn-hero-outline">
+                            <i class="fas fa-arrow-right"></i> Apply Now
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4 animate-fade-in-up delay-300">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle" style="color: #0057A0;"></i>
+                            <span class="text-xs font-medium" style="color: hsl(215, 16%, 37%);">Industry Expert Trainers</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle" style="color: #0057A0;"></i>
+                            <span class="text-xs font-medium" style="color: hsl(215, 16%, 37%);">Live Projects</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle" style="color: #0057A0;"></i>
+                            <span class="text-xs font-medium" style="color: hsl(215, 16%, 37%);">Placement Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image for both desktop and mobile -->
+                <div class="w-full">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="images/dig111.png" alt="Digital Marketing Training" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- COMPACT ANIMATED STATS SECTION -->
+    <section class="stats-hero-section py-12 md:py-16" style="background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%); position: relative; overflow: hidden;">
+        <div class="absolute top-0 left-1/4 w-64 h-64 rounded-full" style="background: radial-gradient(circle, rgba(0,87,160,0.06) 0%, transparent 70%); filter: blur(50px);"></div>
+        <div class="absolute bottom-0 right-1/4 w-64 h-64 rounded-full" style="background: radial-gradient(circle, rgba(0,115,204,0.06) 0%, transparent 70%); filter: blur(50px);"></div>
+
+        <div class="container relative z-10">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold mb-2" style="color: hsl(222, 47%, 11%);">
+                    Program at a <span style="background: linear-gradient(135deg, #0057A0, #0073CC); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Glance</span>
+                </h2>
+                <p class="text-sm" style="color: hsl(215, 16%, 37%);">Real training. Real results. Real career growth.</p>
+            </div>
+
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                    <div class="stat-card-container" data-delay="0">
+                        <div class="stat-card bg-white rounded-2xl p-6 shadow-md hover:shadow-xl" style="border: 2px solid hsl(220, 13%, 91%); position: relative; overflow: hidden; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);">
+                            <div class="absolute top-0 left-0 w-full h-1 stat-progress-bar" style="background: linear-gradient(90deg, #0057A0, #0073CC); transform: scaleX(0); transform-origin: left; transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+                            <div class="icon-container mb-4 relative inline-flex items-center justify-center w-14 h-14">
+                                <div class="icon-bg absolute inset-0 rounded-xl" style="background: rgba(0, 87, 160, 0.1); transition: all 0.4s ease;"></div>
+                                <i class="fas fa-calendar-check relative text-3xl" style="color: #0057A0; transition: all 0.4s ease;"></i>
+                            </div>
+                            <div class="mb-3">
+                                <span class="counter-display text-4xl font-black block" style="color: #0057A0; line-height: 1;" data-target="180" data-suffix="+">0+</span>
+                            </div>
+                            <div class="stat-label text-xs font-bold uppercase tracking-wider" style="color: hsl(222, 47%, 11%); letter-spacing: 0.1em;">Days Training</div>
+                        </div>
+                    </div>
+                    <div class="stat-card-container" data-delay="150">
+                        <div class="stat-card bg-white rounded-2xl p-6 shadow-md hover:shadow-xl" style="border: 2px solid hsl(220, 13%, 91%); position: relative; overflow: hidden; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);">
+                            <div class="absolute top-0 left-0 w-full h-1 stat-progress-bar" style="background: linear-gradient(90deg, #0057A0, #0073CC); transform: scaleX(0); transform-origin: left; transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+                            <div class="icon-container mb-4 relative inline-flex items-center justify-center w-14 h-14">
+                                <div class="icon-bg absolute inset-0 rounded-xl" style="background: rgba(0, 87, 160, 0.1); transition: all 0.4s ease;"></div>
+                                <i class="fas fa-tools relative text-3xl" style="color: #0057A0; transition: all 0.4s ease;"></i>
+                            </div>
+                            <div class="mb-3">
+                                <span class="counter-display text-4xl font-black block" style="color: #0057A0; line-height: 1;" data-target="20" data-suffix="+">0+</span>
+                            </div>
+                            <div class="stat-label text-xs font-bold uppercase tracking-wider" style="color: hsl(222, 47%, 11%); letter-spacing: 0.1em;">Industry Tools</div>
+                        </div>
+                    </div>
+                    <div class="stat-card-container" data-delay="300">
+                        <div class="stat-card bg-white rounded-2xl p-6 shadow-md hover:shadow-xl" style="border: 2px solid hsl(220, 13%, 91%); position: relative; overflow: hidden; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);">
+                            <div class="absolute top-0 left-0 w-full h-1 stat-progress-bar" style="background: linear-gradient(90deg, #0057A0, #0073CC); transform: scaleX(0); transform-origin: left; transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+                            <div class="icon-container mb-4 relative inline-flex items-center justify-center w-14 h-14">
+                                <div class="icon-bg absolute inset-0 rounded-xl" style="background: rgba(0, 87, 160, 0.1); transition: all 0.4s ease;"></div>
+                                <i class="fas fa-award relative text-3xl" style="color: #0057A0; transition: all 0.4s ease;"></i>
+                            </div>
+                            <div class="mb-3">
+                                <span class="counter-display text-4xl font-black block" style="color: #0057A0; line-height: 1;" data-target="9" data-suffix="+">0+</span>
+                            </div>
+                            <div class="stat-label text-xs font-bold uppercase tracking-wider" style="color: hsl(222, 47%, 11%); letter-spacing: 0.1em;">Years Expertise</div>
+                        </div>
+                    </div>
+                    <div class="stat-card-container" data-delay="450">
+                        <div class="stat-card bg-white rounded-2xl p-6 shadow-md hover:shadow-xl" style="border: 2px solid hsl(220, 13%, 91%); position: relative; overflow: hidden; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);">
+                            <div class="absolute top-0 left-0 w-full h-1 stat-progress-bar" style="background: linear-gradient(90deg, #0057A0, #0073CC); transform: scaleX(0); transform-origin: left; transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+                            <div class="icon-container mb-4 relative inline-flex items-center justify-center w-14 h-14">
+                                <div class="icon-bg absolute inset-0 rounded-xl" style="background: rgba(0, 87, 160, 0.1); transition: all 0.4s ease;"></div>
+                                <i class="fas fa-bullseye relative text-3xl" style="color: #0057A0; transition: all 0.4s ease;"></i>
+                            </div>
+                            <div class="mb-3">
+                                <span class="counter-display text-4xl font-black block" style="color: #0057A0; line-height: 1;" data-target="100" data-suffix="%">0%</span>
+                            </div>
+                            <div class="stat-label text-xs font-bold uppercase tracking-wider" style="color: hsl(222, 47%, 11%); letter-spacing: 0.1em;">Practical Focus</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAM HIGHLIGHTS -->
+    <section class="section-padding scroll-reveal" style="background: hsl(0, 0%, 100%);">
+        <div class="container">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12" style="color: hsl(222, 47%, 11%);">
+                    Program <span class="text-gradient">Highlights</span>
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="p-6 rounded-2xl border shadow-card" style="border-color: hsl(220, 13%, 91%); background: hsl(214, 100%, 95%);">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-3" style="background: rgba(0, 87, 160, 0.1);">
+                            <i class="fas fa-calendar text-lg" style="color: #0057A0;"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">90 Days Training</h3>
+                        <p style="color: hsl(215, 16%, 37%);">Instructor-led sessions with hands-on experience using real tools, actual campaign execution, and ongoing placement support.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border shadow-card" style="border-color: hsl(220, 13%, 91%); background: hsl(214, 100%, 95%);">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-3" style="background: rgba(0, 87, 160, 0.1);">
+                            <i class="fas fa-briefcase text-lg" style="color: #0057A0;"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">90 Days Internship</h3>
+                        <p style="color: hsl(215, 16%, 37%);">Apply skills in real or simulated client projects with focus on execution, optimization, reporting, and professional workflows.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-4 rounded-xl border" style="border-color: hsl(220, 13%, 91%);">
+                        <h4 class="font-semibold mb-3">Delivery Modes:</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center gap-2"><i class="fas fa-location-dot" style="color: #0057A0;"></i> Offline: Ameerpet, Hyderabad</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-video" style="color: #0057A0;"></i> Online: Live Interactive Sessions</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-xl border" style="border-color: hsl(220, 13%, 91%);">
+                        <h4 class="font-semibold mb-3">Designed For:</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center gap-2"><i class="fas fa-check" style="color: #0057A0;"></i> Students & Fresh Graduates</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check" style="color: #0057A0;"></i> Job Seekers & Career Changers</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check" style="color: #0057A0;"></i> Freelancers & Entrepreneurs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section-padding scroll-reveal" style="background: hsl(214, 100%, 95%);">
+        <div class="container">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12" style="color: hsl(222, 47%, 11%);">
+                Why Choose <span class="text-gradient">Blujay</span>
+            </h2>
+
+            <div class="max-w-4xl mx-auto mb-8">
+                <p class="text-center text-base mb-8" style="color: hsl(215, 16%, 37%);">We help you become a marketer who thinks strategically and works with confidence.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold mb-4 pb-4 border-b-2" style="border-color: hsl(220, 13%, 91%);">Traditional Programs</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-times text-red-500 mt-1 flex-shrink-0"></i>
+                                <span style="color: hsl(215, 16%, 37%);">Tool-focused tutorials with limited real-world context</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-times text-red-500 mt-1 flex-shrink-0"></i>
+                                <span style="color: hsl(215, 16%, 37%);">Basic pixel tracking without deeper data understanding</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-times text-red-500 mt-1 flex-shrink-0"></i>
+                                <span style="color: hsl(215, 16%, 37%);">Learn concepts first, figure out execution later</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-times text-red-500 mt-1 flex-shrink-0"></i>
+                                <span style="color: hsl(215, 16%, 37%);">Heavily certificate-focused learning</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold mb-4 pb-4 border-b-2" style="border-color: #0057A0; color: #0057A0;">Blujay Program</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-green-600 mt-1 flex-shrink-0"></i>
+                                <span style="color: hsl(215, 16%, 37%);">Systems over shortcuts — understand how marketing actually works</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-green-600 mt-1 flex-shrink-0"></i>
+                                <span style="color: hsl(215, 16%, 37%);">Real tracking setups using GA4, GTM, and conversion APIs</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-green-600 mt-1 flex-shrink-0"></i>
+                                <span style="color: hsl(215, 16%, 37%);">Strategy, execution, and optimization in each module</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-green-600 mt-1 flex-shrink-0"></i>
+                                <span style="color: hsl(215, 16%, 37%);">Portfolio and skill-focused learning, industry-aligned</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT YOU'LL BUILD -->
+    <section class="section-padding scroll-reveal" style="background: hsl(0, 0%, 100%);">
+        <div class="container">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12" style="color: hsl(222, 47%, 11%);">
+                What You'll <span class="text-gradient">Build</span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="p-6 rounded-xl border shadow-card card-hover overflow-hidden" style="border-color: hsl(220, 13%, 91%);">
+                    <div class="mb-4 rounded-lg overflow-hidden">
+                        <img src="images/dig11.png" alt="High-Converting Landing Pages" class="w-full h-48 object-cover">
+                    </div>
+                    <i class="fas fa-globe text-3xl mb-3" style="color: #0057A0;"></i>
+                    <h3 class="font-semibold mb-2">High-Converting Landing Pages</h3>
+                    <p style="color: hsl(215, 16%, 37%); font-size: 0.9rem;">Design and optimize landing pages that drive conversions.</p>
+                </div>
+
+                <div class="p-6 rounded-xl border shadow-card card-hover overflow-hidden" style="border-color: hsl(220, 13%, 91%);">
+                    <div class="mb-4 rounded-lg overflow-hidden">
+                        <img src="images/dig2.png" alt="Paid Ad Campaigns" class="w-full h-48 object-cover">
+                    </div>
+                    <i class="fas fa-ad text-3xl mb-3" style="color: #0057A0;"></i>
+                    <h3 class="font-semibold mb-2">Paid Ad Campaigns</h3>
+                    <p style="color: hsl(215, 16%, 37%); font-size: 0.9rem;">Create and manage profitable campaigns on Google & Meta.</p>
+                </div>
+
+                <div class="p-6 rounded-xl border shadow-card card-hover overflow-hidden" style="border-color: hsl(220, 13%, 91%);">
+                    <div class="mb-4 rounded-lg overflow-hidden">
+                        <img src="images/dig3.png" alt="Analytics & Tracking Setup" class="w-full h-48 object-cover">
+                    </div>
+                    <i class="fas fa-chart-line text-3xl mb-3" style="color: #0057A0;"></i>
+                    <h3 class="font-semibold mb-2">Analytics & Tracking Setup</h3>
+                    <p style="color: hsl(215, 16%, 37%); font-size: 0.9rem;">Master GA4, GTM, and conversion tracking systems.</p>
+                </div>
+
+                <div class="p-6 rounded-xl border shadow-card card-hover overflow-hidden" style="border-color: hsl(220, 13%, 91%);">
+                    <div class="mb-4 rounded-lg overflow-hidden">
+                        <img src="images/dig4.png" alt="Content Strategy & Marketing" class="w-full h-48 object-cover">
+                    </div>
+                    <i class="fas fa-pen-fancy text-3xl mb-3" style="color: #0057A0;"></i>
+                    <h3 class="font-semibold mb-2">Content Strategy & Marketing</h3>
+                    <p style="color: hsl(215, 16%, 37%); font-size: 0.9rem;">Create compelling content that ranks and converts.</p>
+                </div>
+
+                <div class="p-6 rounded-xl border shadow-card card-hover overflow-hidden" style="border-color: hsl(220, 13%, 91%);">
+                    <div class="mb-4 rounded-lg overflow-hidden">
+                        <img src="https://media.licdn.com/dms/image/v2/D5612AQH3lqQ2eP-kMA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1693460582581?e=2147483647&v=beta&t=m2iZV1g3gWlu6aHLdbVW6X7ohUgsTuMAJlpEkOE2E3E" alt="SEO & Content Performance" class="w-full h-48 object-cover">
+                    </div>
+                    <i class="fas fa-search text-3xl mb-3" style="color: #0057A0;"></i>
+                    <h3 class="font-semibold mb-2">SEO & Content Performance</h3>
+                    <p style="color: hsl(215, 16%, 37%); font-size: 0.9rem;">Optimize for search engines and track performance.</p>
+                </div>
+
+                <div class="p-6 rounded-xl border shadow-card card-hover overflow-hidden" style="border-color: hsl(220, 13%, 91%);">
+                    <div class="mb-4 rounded-lg overflow-hidden">
+                        <img src="https://blogimages.softwaresuggest.com/blog/wp-content/uploads/2024/04/marketing-automation-workflow.jpg" alt="Marketing Automation" class="w-full h-48 object-cover">
+                    </div>
+                    <i class="fas fa-robot text-3xl mb-3" style="color: #0057A0;"></i>
+                    <h3 class="font-semibold mb-2">Marketing Automation</h3>
+                    <p style="color: hsl(215, 16%, 37%); font-size: 0.9rem;">Email, WhatsApp & CRM automation workflows.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURRICULUM -->
+    <section class="section-padding scroll-reveal" style="background: hsl(214, 100%, 95%);">
+        <div class="container">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12" style="color: hsl(222, 47%, 11%);">
+                Complete <span class="text-gradient">Curriculum</span>
+            </h2>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>Digital Marketing Foundations</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">Understand how digital marketing works as a system, not isolated channels. Learn customer journeys, funnels, and core marketing concepts to build a strong foundation for strategy, execution, and decision-making.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>Search Engine Optimization & Content Strategy</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">Learn how search engines evaluate content and websites. Understand keyword intent, on-page basics, and content planning. Create content frameworks focused on visibility and performance.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>Paid Advertising on Google & Meta</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">Understand campaign structures and ad account setup. Learn audience targeting, budgeting, and creative basics. Focus on performance-driven thinking, not just running ads.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>Analytics, Tracking & Performance Measurement</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">Learn how marketing performance is tracked and analyzed. Understand events, conversions, and user behavior. Gain clarity on making data-backed marketing decisions.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>Conversion Rate Optimization & Reporting</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">Learn how to analyze landing pages and user journeys. Understand optimization thinking and testing basics. Create clear, professional reports for stakeholders.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>AI Tools for Marketing Productivity & Creativity</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">Learn how AI supports research, content, and workflows. Use AI tools to improve efficiency and consistency. Focus on practical usage, not shortcuts or hype.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>Capstone Project Execution</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">Apply learning to a structured, real-world project. Work through planning, execution, and reporting stages. Build a portfolio-ready case study.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- PREMIUM MENTOR SECTION WITH REAL IMAGE -->
+    <section class="section-padding scroll-reveal" style="background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%); position: relative; overflow: hidden;">
+        <div class="absolute top-0 right-0 w-96 h-96 rounded-full" style="background: radial-gradient(circle, rgba(0,87,160,0.08) 0%, transparent 70%); filter: blur(80px);"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 rounded-full" style="background: radial-gradient(circle, rgba(0,115,204,0.08) 0%, transparent 70%); filter: blur(80px);"></div>
+
+        <div class="container relative z-10">
+            <div class="text-center mb-16">
+                <div class="inline-block px-4 py-2 rounded-full mb-4" style="background: rgba(0, 87, 160, 0.08); border: 1px solid rgba(0, 87, 160, 0.2);">
+                    <span class="text-sm font-bold uppercase tracking-wider" style="color: #0057A0;">Industry Expert</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4" style="color: hsl(222, 47%, 11%);">
+                    Meet Your <span style="background: linear-gradient(135deg, #0057A0, #0073CC); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Program Mentor</span>
+                </h2>
+                <p class="text-lg max-w-2xl mx-auto" style="color: hsl(215, 16%, 37%);">Learn from a seasoned professional with proven track record in digital marketing</p>
+            </div>
+
+            <div class="max-w-5xl mx-auto">
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden" style="border: 2px solid hsl(220, 13%, 91%);">
+                    <div class="grid md:grid-cols-12 gap-0">
+                        <div class="md:col-span-4 p-8 md:p-10" style="background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%); border-right: 2px solid hsl(220, 13%, 91%);">
+                            <div class="mb-6">
+                                <div class="w-48 h-48 mx-auto rounded-3xl relative overflow-hidden" style="box-shadow: 0 20px 40px -10px rgba(0, 87, 160, 0.3); border: 3px solid #0057A0;">
+                                    <img src="images/nagashiva vedantham.jpeg" alt="Nagashiva Vedantam - Digital Marketing Strategist" class="w-full h-full object-cover" style="object-position: center;">
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3 p-3 rounded-xl" style="background: rgba(0, 87, 160, 0.05);">
+                                    <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: #0057A0;">
+                                        <i class="fas fa-briefcase text-white text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-semibold" style="color: hsl(215, 16%, 37%);">Experience</div>
+                                        <div class="text-sm font-bold" style="color: #0057A0;">9+ Years</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3 p-3 rounded-xl" style="background: rgba(0, 87, 160, 0.05);">
+                                    <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: #0057A0;">
+                                        <i class="fas fa-users text-white text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-semibold" style="color: hsl(215, 16%, 37%);">Clients Handled</div>
+                                        <div class="text-sm font-bold" style="color: #0057A0;">20+ Global</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3 p-3 rounded-xl" style="background: rgba(0, 87, 160, 0.05);">
+                                    <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: #0057A0;">
+                                        <i class="fas fa-globe text-white text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-semibold" style="color: hsl(215, 16%, 37%);">Countries</div>
+                                        <div class="text-sm font-bold" style="color: #0057A0;">5+ Nations</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-8 p-8 md:p-10">
+                            <div class="mb-6">
+                                <h3 class="text-3xl font-extrabold mb-2" style="color: hsl(222, 47%, 11%);">Nagashiva Vedantam</h3>
+                                <p class="text-lg font-semibold mb-3" style="color: #0057A0;">Digital Marketing Strategist & AI Marketing Mentor</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(0, 87, 160, 0.1); color: #0057A0;">SEO Expert</span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(0, 87, 160, 0.1); color: #0057A0;">Paid Media</span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(0, 87, 160, 0.1); color: #0057A0;">Analytics</span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(0, 87, 160, 0.1); color: #0057A0;">AI Integration</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <p class="text-base leading-relaxed mb-4" style="color: hsl(215, 16%, 37%);">
+                                    With <strong>9+ years of hands-on experience</strong> in digital marketing, Nagashiva has worked across SEO, paid media, marketing automation, analytics, and AI-driven marketing systems. He has successfully handled <strong>20+ client accounts</strong> across India, the US, Australia, Canada, and the Middle East.
+                                </p>
+                            </div>
+
+                            <div class="mb-6">
+                                <h4 class="font-bold text-lg mb-4" style="color: hsl(222, 47%, 11%);">Core Expertise</h4>
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <div class="flex items-start gap-2">
+                                        <i class="fas fa-check-circle mt-1" style="color: #0057A0;"></i>
+                                        <span class="text-sm" style="color: hsl(215, 16%, 37%);">Practical experience with live client campaigns</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i class="fas fa-check-circle mt-1" style="color: #0057A0;"></i>
+                                        <span class="text-sm" style="color: hsl(215, 16%, 37%);">SEO, PPC, and marketing automation expertise</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i class="fas fa-check-circle mt-1" style="color: #0057A0;"></i>
+                                        <span class="text-sm" style="color: hsl(215, 16%, 37%);">GA4, GTM, Google Ads, Meta Ads proficiency</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i class="fas fa-check-circle mt-1" style="color: #0057A0;"></i>
+                                        <span class="text-sm" style="color: hsl(215, 16%, 37%);">AI-powered workflows & data-driven strategies</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i class="fas fa-check-circle mt-1" style="color: #0057A0;"></i>
+                                        <span class="text-sm" style="color: hsl(215, 16%, 37%);">Semrush, Ahrefs, and HubSpot mastery</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i class="fas fa-check-circle mt-1" style="color: #0057A0;"></i>
+                                        <span class="text-sm" style="color: hsl(215, 16%, 37%);">Conversion optimization & CRO strategies</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-5 rounded-2xl" style="background: linear-gradient(135deg, rgba(0, 87, 160, 0.05), rgba(0, 115, 204, 0.05)); border-left: 4px solid #0057A0;">
+                                <i class="fas fa-quote-left text-2xl mb-2" style="color: #0057A0; opacity: 0.3;"></i>
+                                <p class="italic text-base font-medium mb-2" style="color: hsl(222, 47%, 11%);">
+                                    "Never stop learning and upscaling the skills."
+                                </p>
+                                <p class="text-sm font-semibold" style="color: #0057A0;">— Nagashiva Vedantam</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STUDENT SUCCESS STORIES -->
+    <section class="section-padding scroll-reveal" style="background: hsl(0, 0%, 100%);">
+        <div class="container">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12" style="color: hsl(222, 47%, 11%);">
+                Student Success <span class="text-gradient">Stories</span>
+            </h2>
+
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="bg-white p-6 rounded-xl border shadow-card" style="border-color: hsl(220, 13%, 91%);">
+                    <div class="flex mb-3">
+                        <i class="fas fa-star text-yellow-500 text-sm"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                    </div>
+                    <p class="text-sm mb-4" style="color: hsl(215, 16%, 37%); line-height: 1.6;">
+                        "Before joining Blujay, I had theoretical knowledge but no clarity on execution. This program helped me understand tracking, campaigns, and real workflows. The capstone project made everything practical."
+                    </p>
+                    <p class="text-xs font-semibold mb-1" style="color: #0057A0;">After completing the capstone project</p>
+                    <p class="font-bold text-sm mb-1" style="color: hsl(222, 47%, 11%);">— Rahul K.</p>
+                    <p class="text-xs" style="color: hsl(215, 16%, 37%);">Career Switcher</p>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-6 rounded-xl border shadow-card" style="border-color: hsl(220, 13%, 91%);">
+                    <div class="flex mb-3">
+                        <i class="fas fa-star text-yellow-500 text-sm"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                    </div>
+                    <p class="text-sm mb-4" style="color: hsl(215, 16%, 37%); line-height: 1.6;">
+                        "This course focused on systems, not just tools. Working on GA4, GTM, and real ad structures gave me confidence to explain my work clearly in interviews."
+                    </p>
+                    <p class="text-xs font-semibold mb-1" style="color: #0057A0;">Post-internship placement</p>
+                    <p class="font-bold text-sm mb-1" style="color: hsl(222, 47%, 11%);">— Sneha M.</p>
+                    <p class="text-xs" style="color: hsl(215, 16%, 37%);">Marketing Graduate</p>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-6 rounded-xl border shadow-card" style="border-color: hsl(220, 13%, 91%);">
+                    <div class="flex mb-3">
+                        <i class="fas fa-star text-yellow-500 text-sm"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                    </div>
+                    <p class="text-sm mb-4" style="color: hsl(215, 16%, 37%); line-height: 1.6;">
+                        "I had prior experience in digital marketing, but the AI workflows and analytics depth changed how I approach campaigns. The internship phase connected everything."
+                    </p>
+                    <p class="text-xs font-semibold mb-1" style="color: #0057A0;">After completing the internship</p>
+                    <p class="font-bold text-sm mb-1" style="color: hsl(222, 47%, 11%);">— Arjun R.</p>
+                    <p class="text-xs" style="color: hsl(215, 16%, 37%);">Working Professional</p>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="bg-white p-6 rounded-xl border shadow-card" style="border-color: hsl(220, 13%, 91%);">
+                    <div class="flex mb-3">
+                        <i class="fas fa-star text-yellow-500 text-sm"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                    </div>
+                    <p class="text-sm mb-4" style="color: hsl(215, 16%, 37%); line-height: 1.6;">
+                        "The hands-on approach with real tools like GA4, GTM, and automation platforms gave me skills I could immediately apply to client projects. Highly recommend for anyone serious about digital marketing."
+                    </p>
+                    <p class="text-xs font-semibold mb-1" style="color: #0057A0;">Currently freelancing</p>
+                    <p class="font-bold text-sm mb-1" style="color: hsl(222, 47%, 11%);">— Priya S.</p>
+                    <p class="text-xs" style="color: hsl(215, 16%, 37%);">Freelancer</p>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="bg-white p-6 rounded-xl border shadow-card" style="border-color: hsl(220, 13%, 91%);">
+                    <div class="flex mb-3">
+                        <i class="fas fa-star text-yellow-500 text-sm"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                    </div>
+                    <p class="text-sm mb-4" style="color: hsl(215, 16%, 37%); line-height: 1.6;">
+                        "As a fresher, I was worried about job readiness. The program's focus on building real campaigns and portfolios gave me confidence during interviews. Landed my first role within weeks."
+                    </p>
+                    <p class="text-xs font-semibold mb-1" style="color: #0057A0;">Recently placed</p>
+                    <p class="font-bold text-sm mb-1" style="color: hsl(222, 47%, 11%);">— Vikram T.</p>
+                    <p class="text-xs" style="color: hsl(215, 16%, 37%);">Student</p>
+                </div>
+
+                <!-- Review 6 -->
+                <div class="bg-white p-6 rounded-xl border shadow-card" style="border-color: hsl(220, 13%, 91%);">
+                    <div class="flex mb-3">
+                        <i class="fas fa-star text-yellow-500 text-sm"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                        <i class="fas fa-star text-yellow-500 text-sm ml-1"></i>
+                    </div>
+                    <p class="text-sm mb-4" style="color: hsl(215, 16%, 37%); line-height: 1.6;">
+                        "Transitioning from a non-marketing background felt daunting. The structured curriculum and mentor support made the learning curve manageable. Now I run performance campaigns with confidence."
+                    </p>
+                    <p class="text-xs font-semibold mb-1" style="color: #0057A0;">Now a Performance Marketer</p>
+                    <p class="font-bold text-sm mb-1" style="color: hsl(222, 47%, 11%);">— Meera D.</p>
+                    <p class="text-xs" style="color: hsl(215, 16%, 37%);">Career Switcher</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOLS SECTION -->
+    <section class="section-padding scroll-reveal" style="background: hsl(214, 100%, 95%);">
+        <div class="container">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-8" style="color: hsl(222, 47%, 11%);">
+                Tools You'll <span class="text-gradient">Learn</span>
+            </h2>
+
+            <div class="tools-strip-wrapper">      
+    <div class="tools-strip-container">
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/googletagmanager.svg" alt="Google Tag Manager">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/googleanalytics.svg" alt="Google Analytics">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/googleads.svg" alt="Google Ads">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/meta.svg" alt="Meta">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/wordpress.svg" alt="WordPress">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/openai.svg" alt="ChatGPT">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" alt="Instagram">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/adobe.svg" alt="Adobe">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/semrush.svg" alt="Semrush">
+        </div>
+           
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/zapier.svg" alt="Zapier">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/hubspot.svg" alt="HubSpot">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/mailchimp.svg" alt="Mailchimp">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/canva.svg" alt="Canva">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/x.svg" alt="Twitter/X">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/youtube.svg" alt="YouTube">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/linkedin.svg" alt="LinkedIn">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/figma.svg" alt="Figma">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/pinterest.svg" alt="Pinterest">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/shopify.svg" alt="Shopify">
+        </div>
+        <!-- Duplicate for continuous scroll -->
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/googletagmanager.svg" alt="Google Tag Manager">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/googleanalytics.svg" alt="Google Analytics">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/googleads.svg" alt="Google Ads">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/meta.svg" alt="Meta">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/wordpress.svg" alt="WordPress">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/openai.svg" alt="ChatGPT">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" alt="Instagram">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/adobe.svg" alt="Adobe">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/semrush.svg" alt="Semrush">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/ahrefs.svg" alt="Ahrefs">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/zapier.svg" alt="Zapier">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/hubspot.svg" alt="HubSpot">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/mailchimp.svg" alt="Mailchimp">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/canva.svg" alt="Canva">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/x.svg" alt="Twitter/X">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/youtube.svg" alt="YouTube">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/linkedin.svg" alt="LinkedIn">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/figma.svg" alt="Figma">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/pinterest.svg" alt="Pinterest">
+        </div>
+        <div class="tool-card">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/shopify.svg" alt="Shopify">
+        </div>
+    </div>
+</div>
+
+        </div>
+    </section>
+
+    <!-- CAREER OUTCOMES -->
+    <section class="section-padding scroll-reveal" style="background: hsl(0, 0%, 100%);">
+        <div class="container">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12" style="color: hsl(222, 47%, 11%);">
+                Career <span class="text-gradient">Outcomes</span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="p-6 rounded-xl border shadow-card" style="border-color: hsl(220, 13%, 91%);">
+                    <h3 class="font-bold mb-2">Digital Marketer</h3>
+                    <p style="color: hsl(215, 16%, 37%); font-size: 0.9rem;">Work on SEO, paid media, content, analytics, and optimization tasks.</p>
+                </div>
+
+                <div class="p-6 rounded-xl border shadow-card" style="border-color: hsl(220, 13%, 91%);">
+                    <h3 class="font-bold mb-2">SEO / GEO Specialist</h3>
+                    <p style="color: hsl(215, 16%, 37%); font-size: 0.9rem;">Focus on improving organic visibility and optimizing content.</p>
+                </div>
+
+                <div class="p-6 rounded-xl border shadow-card" style="border-color: hsl(220, 13%, 91%);">
+                    <h3 class="font-bold mb-2">PPC Specialist</h3>
+                    <p style="color: hsl(215, 16%, 37%); font-size: 0.9rem;">Plan, run, and improve paid campaigns on Google and Meta.</p>
+                </div>
+
+                <div class="p-6 rounded-xl border shadow-card" style="border-color: hsl(220, 13%, 91%);">
+                    <h3 class="font-bold mb-2">Growth & CRO Specialist</h3>
+                    <p style="color: hsl(215, 16%, 37%); font-size: 0.9rem;">Help businesses grow by optimizing funnels and improving conversions.</p>
+                </div>
+
+                <div class="p-6 rounded-xl border shadow-card" style="border-color: hsl(220, 13%, 91%);">
+                    <h3 class="font-bold mb-2">Digital Marketing Analyst</h3>
+                    <p style="color: hsl(215, 16%, 37%); font-size: 0.9rem;">Analyze campaign results and user behavior for better decisions.</p>
+                </div>
+
+                <div class="p-6 rounded-xl border shadow-card" style="border-color: hsl(220, 13%, 91%);">
+                    <h3 class="font-bold mb-2">Freelancer / Consultant</h3>
+                    <p style="color: hsl(215, 16%, 37%); font-size: 0.9rem;">Manage marketing projects for businesses, startups, or clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section-padding scroll-reveal" style="background: hsl(214, 100%, 95%);">
+        <div class="container">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12" style="color: hsl(222, 47%, 11%);">
+                Frequently Asked <span class="text-gradient">Questions</span>
+            </h2>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>Is this a job-oriented course?</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">Yes. The program is built around practical work, real tools, case studies, and a structured internship. It focuses on building skills for entry-level jobs, internships, and junior digital marketing roles.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>What is the course duration?</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">90 days of instructor-led training + 90 days of structured internship = 180 days total. This helps you move from learning concepts to applying them in real situations.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>Is this online or offline?</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">Available in both formats: Offline in Ameerpet, Hyderabad & Online with live interactive sessions. Choose the mode that works best for your schedule.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>Do you provide placement support?</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">Yes. We help with placement through resume preparation, interview guidance, portfolio reviews, and job referrals. We also offer doubt-clearing sessions and one-on-one mentoring throughout.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>Is this suitable for freshers?</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">Absolutely. Suitable for fresh graduates, career switchers, and beginners who want structured guidance. No prior marketing experience is required.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <span>Will I get a certificate?</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="color: hsl(215, 16%, 37%);">Yes. You'll receive a course completion certificate and guidance for industry certifications to help build your professional profile.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="section-padding overflow-hidden" style="background: linear-gradient(135deg, #0057A0, #0073CC);">
+        <div class="container">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 text-white">
+                    Ready to Start Your Digital Marketing Career?
+                </h2>
+                <p class="text-base mb-8 text-white/90">
+                    Take the next step toward a practical, industry-ready career. Talk to our counselors about batches, curriculum, and internship details.
+                </p>
+                <div id="download-section" class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="browchers/AI-Integrated Full-Stack Digital Marketing Program - Blujay (1).pdf" download="Blujay-Digital-Marketing-Brochure.pdf" class="bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all inline-flex items-center justify-center">
+                        <i class="fas fa-download mr-2"></i>Download Brochure
+                    </a>
+                    <button onclick="openCallbackModal()" class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-all">
+                        <i class="fas fa-arrow-right mr-2"></i>Apply Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+<footer class="bg-gray-900 text-white py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-8 text-center md:text-left">
+            
+            <div class="flex flex-col items-center md:items-start">
+                <img src="logo.png" alt="Blujay" class="h-10 mb-4" loading="lazy">
+                <p class="text-[13px] text-gray-400 leading-relaxed">
+                    Empowering 1 Million IT Careers!
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center md:items-start">
+                <h4 class="text-[15px] font-bold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-[13px]">
+                    <li><a href="profilepushing.html" class="text-gray-400 hover:text-white transition-colors">Profile Pushing</a></li>
+                    <li><a href="jobsupport.html" class="text-gray-400 hover:text-white transition-colors">Job Support</a></li>
+                    <li><a href="jobroadmap.html" class="text-gray-400 hover:text-white transition-colors">Job Roadmap</a></li>
+                    <li><a href="aboutus.html" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                    <li><a href="blog.html" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col items-center md:items-start">
+                <h4 class="text-[15px] font-bold mb-4">Offerings</h4>
+                <ul class="space-y-2 text-[13px]">
+                    <li><a href="courses.html" class="text-gray-400 hover:text-white transition-colors">Recorded Courses</a></li>
+                    <li><a href="courses-online.html" class="text-gray-400 hover:text-white transition-colors">Online Courses</a></li>
+                    <li><a href="services.html" class="text-gray-400 hover:text-white transition-colors">Services</a></li>
+                     
+                </ul>
+            </div>
+
+            <div class="flex flex-col items-center md:items-start">
+                <h4 class="text-[15px] font-bold mb-4">Contact Us</h4>
+                <ul class="space-y-3 text-[13px]">
+                    <li class="flex items-center gap-2 text-gray-400 justify-center md:justify-start">
+                        <i class="fas fa-phone text-blue-600"></i>
+                        <span>+91 96187 21797</span>
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-400 justify-center md:justify-start">
+                        <i class="fas fa-envelope text-blue-600"></i>
+                        <span>info@blujaytech.com</span>
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-400 justify-center md:justify-start">
+                        <i class="fas fa-map-marker-alt text-blue-600 flex-shrink-0"></i>
+                        <span>HMDA MYTRIVANAM BUILDING, 502, Kumar Basti, Srinivasa Nagar, Ameerpet, Hyderabad, Telangana 500016</span>
+                    </li>
+                </ul>
+
+                <div class="flex gap-3 mt-4 justify-center md:justify-start">
+                    <a href="https://linkedin.com/company/blujay-technologies" target="_blank" rel="noopener noreferrer" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-all hover:scale-110">
+                        <i class="fab fa-linkedin text-[14px]"></i>
+                    </a>
+                    <a href="https://instagram.com/blujaytech" target="_blank" rel="noopener noreferrer" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-all hover:scale-110">
+                        <i class="fab fa-instagram text-[14px]"></i>
+                    </a>
+                    <a href="https://facebook.com/blujaytechnologies" target="_blank" rel="noopener noreferrer" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-all hover:scale-110">
+                        <i class="fab fa-facebook text-[14px]"></i>
+                    </a>
+                    <a href="https://youtube.com/@blujaytech" target="_blank" rel="noopener noreferrer" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-all hover:scale-110">
+                        <i class="fab fa-youtube text-[14px]"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="border-t border-gray-800 pt-6 text-center">
+            <p class="text-[12px] text-gray-500">
+                © 2020 Blujay Technologies. All rights reserved. | Privacy Policy | Terms & Conditions
+            </p>
+        </div>
+    </div>
+</footer>
+
+<!-- Callback Modal -->
+<div id="callbackModal" class="fixed inset-0 bg-black bg-opacity-60 z-[200] hidden items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white rounded-xl max-w-3xl w-full shadow-2xl transform transition-all scale-95 modal-content overflow-visible">
+        
+        <div class="flex flex-col lg:flex-row max-h-[85vh] overflow-visible">
+            <!-- Left Side - Branding Section (Desktop/Tablet) -->
+            <div class="hidden md:flex md:w-[45%] lg:w-[40%] bg-gradient-to-br from-[#1D5D7F] via-[#1D5D7F] to-[#144A66] text-white p-6 lg:p-8 flex-col justify-between relative overflow-hidden">
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 opacity-10">
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-white rounded-full -mr-24 -mt-24"></div>
+                    <div class="absolute bottom-0 left-0 w-32 h-32 bg-white rounded-full -ml-16 -mb-16"></div>
+                </div>
+                
+                <div class="relative z-10">
+                    <div class="w-14 h-14 lg:w-16 lg:h-16 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mb-4 backdrop-blur-sm">
+                        <i class="fas fa-phone-alt text-[24px] lg:text-[28px]"></i>
+                    </div>
+                    <h2 class="text-[20px] lg:text-[24px] font-bold leading-tight mb-2">We're here to<br>support you</h2>
+                    <h3 class="text-[18px] lg:text-[22px] font-semibold mb-3">every step of<br>the way.</h3>
+                    <p class="text-blue-100 text-[13px] leading-relaxed">Let's talk!</p>
+                    
+                    <div class="mt-4">
+                        <p class="text-[12px] text-blue-50 leading-relaxed">
+                            We carefully listen to your app requirements, thoroughly analyze them, and recommend the most effective approach for your development needs.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mt-4">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-3 border border-white border-opacity-20">
+                        <p class="text-[10px] font-semibold text-white text-opacity-70 mb-2 uppercase tracking-wider">Contact Information</p>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2 text-[12px]">
+                                <i class="fas fa-phone text-white text-opacity-80 text-[11px]"></i>
+                                <span>+91 9618 721 797</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-[12px]">
+                                <i class="fas fa-envelope text-white text-opacity-80 text-[11px]"></i>
+                                <span>info@blujaytech.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Form Section -->
+            <div class="w-full md:w-[55%] lg:w-[60%] relative bg-white max-h-[85vh] md:max-h-none overflow-visible">
+                <!-- Mobile Header -->
+                <div class="md:hidden bg-gradient-to-r from-[#1D5D7F] to-[#144A66] text-white p-5 relative">
+                    <button onclick="closeCallbackModal()" class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full hover:bg-white hover:bg-opacity-20 transition-all">
+                        <i class="fas fa-times text-[16px]"></i>
+                    </button>
+                    <div class="text-center pr-8">
+                        <div class="w-14 h-14 bg-white bg-opacity-20 rounded-xl mx-auto mb-2 flex items-center justify-center">
+                            <i class="fas fa-phone-alt text-[20px]"></i>
+                        </div>
+                        <h3 class="text-[19px] font-bold mb-1">Request a Callback</h3>
+                        <p class="text-[12px] text-white text-opacity-80">We'll get back to you within 24 hours</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Close Button -->
+                <button onclick="closeCallbackModal()" class="hidden md:flex absolute top-3 right-3 w-9 h-9 items-center justify-center rounded-full hover:bg-gray-100 transition-all z-20">
+                    <i class="fas fa-times text-[18px] text-gray-600"></i>
+                </button>
+
+                <!-- Form -->
+                <form id="callbackForm" class="p-5 lg:p-6 space-y-3.5 lg:space-y-4 overflow-visible">
+                    <div class="hidden md:block mb-4 lg:mb-5">
+                        <h3 class="text-[20px] lg:text-[24px] font-bold text-gray-900 mb-1">Get in Touch</h3>
+                        <p class="text-[13px] lg:text-[14px] text-gray-600">Fill out the form and we'll contact you soon</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-[12px] lg:text-[13px] font-semibold text-gray-700 mb-1.5 lg:mb-2">Full Name *</label>
+                        <input type="text" name="name" required 
+                            class="w-full px-3.5 lg:px-4 py-2 lg:py-2.5 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1D5D7F] focus:border-[#1D5D7F] outline-none text-[13px] lg:text-[14px] transition-all"
+                            placeholder="John Doe">
+                    </div>
+
+                    <div>
+                        <label class="block text-[12px] lg:text-[13px] font-semibold text-gray-700 mb-1.5 lg:mb-2">Email Address *</label>
+                        <input type="email" name="email" required 
+                            class="w-full px-3.5 lg:px-4 py-2 lg:py-2.5 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1D5D7F] focus:border-[#1D5D7F] outline-none text-[13px] lg:text-[14px] transition-all"
+                            placeholder="john@example.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-[12px] lg:text-[13px] font-semibold text-gray-700 mb-1.5 lg:mb-2">Phone Number *</label>
+                        <input type="tel" name="phone" required 
+                            class="w-full px-3.5 lg:px-4 py-2 lg:py-2.5 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1D5D7F] focus:border-[#1D5D7F] outline-none text-[13px] lg:text-[14px] transition-all"
+                            placeholder="+91 XXXXX XXXXX">
+                    </div>
+
+                    <div>
+                        <label class="block text-[12px] lg:text-[13px] font-semibold text-gray-700 mb-1.5 lg:mb-2">Choose Services *</label>
+                        <div class="service-dropdown-wrapper">
+                            <div class="service-dropdown-trigger" id="serviceDropdownTrigger">
+                                <span class="placeholder" id="serviceSelectedText">Select a service...</span>
+                                <i class="fas fa-chevron-down chevron"></i>
+                            </div>
+                            <div class="service-dropdown-menu" id="serviceDropdownMenu">
+                                <div class="service-dropdown-item" data-value="Digital Marketing Course">
+                                    <i class="fas fa-bullhorn"></i>
+                                    <span>Digital Marketing Course</span>
+                                </div>
+                                <div class="service-dropdown-item" data-value="Profile Pushing">
+                                    <i class="fas fa-code"></i>
+                                    <span>Profile Pushing</span>
+                                </div>
+                                <div class="service-dropdown-item" data-value="Job Support">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>Job Support</span>
+                                </div>
+                                <div class="service-dropdown-item" data-value="Online Courses">
+                                    <i class="fas fa-cloud"></i>
+                                    <span>Online Courses</span>
+                                </div>
+                                <div class="service-dropdown-item" data-value="Recorded Courses">
+                                    <i class="fas fa-cloud"></i>
+                                    <span>Recorded Courses</span>
+                                </div>
+                            </div>
+                            <select name="service" id="serviceHiddenSelect" required style="position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px;">
+                                <option value="" selected></option>
+                                <option value="Digital Marketing Course">Digital Marketing Course</option>
+                                <option value="Profile Pushing">Profile Pushing</option>
+                                <option value="Job Support">Job Support</option>
+                                <option value="Online Courses">Online Courses</option>
+                                <option value="Recorded Courses">Recorded Courses</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submitBtn"
+                        class="w-full bg-[#1D5D7F] text-white py-2.5 lg:py-3 rounded-lg font-semibold text-[14px] lg:text-[15px] hover:bg-[#144A66] transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 mt-4 lg:mt-5">
+                        <span>Submit Now</span>
+                        <i class="fas fa-arrow-right text-[12px]"></i>
+                    </button>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="hidden bg-green-50 border border-green-200 text-green-800 px-3 py-2.5 rounded-lg text-[12px] text-center">
+                        <i class="fas fa-check-circle mr-1"></i>
+                        <strong>Success!</strong> We'll contact you soon.
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="errorMessage" class="hidden bg-red-50 border border-red-200 text-red-800 px-3 py-2.5 rounded-lg text-[12px] text-center">
+                        <i class="fas fa-exclamation-circle mr-1"></i>
+                        <strong>Error!</strong> Please try again.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== NAVBAR SCROLL EFFECT =====
+const navbar = document.getElementById('navbar');
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    
+    if (currentScroll > 100) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+    
+    lastScroll = currentScroll;
+});
+
+// ===== MOBILE MENU =====
+const mobileToggle = document.getElementById('mobile-toggle');
+const mobileClose = document.getElementById('mobile-close');
+const mobileMenu = document.getElementById('mobile-menu');
+
+mobileToggle?.addEventListener('click', () => {
+    mobileMenu.classList.remove('translate-x-full');
+    document.body.classList.add('mobile-menu-open');
+});
+
+mobileClose?.addEventListener('click', () => {
+    mobileMenu.classList.add('translate-x-full');
+    document.body.classList.remove('mobile-menu-open');
+});
+
+// Mobile Dropdowns
+document.querySelectorAll('.mobile-dropdown-toggle').forEach(toggle => {
+    toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling;
+        const isActive = toggle.classList.contains('active');
+        
+        document.querySelectorAll('.mobile-dropdown-toggle').forEach(t => {
+            t.classList.remove('active');
+            t.nextElementSibling.classList.remove('active');
+        });
+        
+        if (!isActive) {
+            toggle.classList.add('active');
+            content.classList.add('active');
+        }
+    });
+});
+
+// ===== CALLBACK MODAL FUNCTIONALITY =====
+const SHEETDB_URL = 'https://sheetdb.io/api/v1/7s7xiynldn2sf';
+
+// Open Modal
+function openCallbackModal() {
+    const modal = document.getElementById('callbackModal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    
+    // Reset form
+    document.getElementById('callbackForm').reset();
+    document.getElementById('successMessage').classList.add('hidden');
+    document.getElementById('errorMessage').classList.add('hidden');
+    
+    // Reset custom service dropdown
+    const serviceText = document.getElementById('serviceSelectedText');
+    const serviceSelect = document.getElementById('serviceHiddenSelect');
+    if (serviceText && serviceSelect) {
+        serviceText.textContent = 'Select a service...';
+        serviceText.classList.add('placeholder');
+        serviceText.classList.remove('selected-text');
+        serviceSelect.value = '';
+        document.querySelectorAll('.service-dropdown-item').forEach(item => {
+            item.classList.remove('selected');
+        });
+    }
+}
+
+// Close Modal
+function closeCallbackModal() {
+    const modal = document.getElementById('callbackModal');
+    modal.classList.remove('flex');
+    modal.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+    
+    // Close service dropdown if open
+    const dropdownMenu = document.getElementById('serviceDropdownMenu');
+    const dropdownTrigger = document.getElementById('serviceDropdownTrigger');
+    if (dropdownMenu && dropdownTrigger) {
+        dropdownMenu.classList.remove('active');
+        dropdownTrigger.classList.remove('active');
+    }
+}
+
+// Close modal when clicking outside
+document.getElementById('callbackModal')?.addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeCallbackModal();
+    }
+});
+
+// ===== CUSTOM SERVICE DROPDOWN FUNCTIONALITY =====
+const serviceDropdownTrigger = document.getElementById('serviceDropdownTrigger');
+const serviceDropdownMenu = document.getElementById('serviceDropdownMenu');
+const serviceSelectedText = document.getElementById('serviceSelectedText');
+const serviceHiddenSelect = document.getElementById('serviceHiddenSelect');
+const serviceDropdownItems = document.querySelectorAll('.service-dropdown-item');
+
+// Toggle dropdown
+serviceDropdownTrigger?.addEventListener('click', function(e) {
+    e.stopPropagation();
+    const isActive = serviceDropdownMenu.classList.contains('active');
+    
+    if (isActive) {
+        serviceDropdownMenu.classList.remove('active');
+        serviceDropdownTrigger.classList.remove('active');
+    } else {
+        serviceDropdownMenu.classList.add('active');
+        serviceDropdownTrigger.classList.add('active');
+    }
+});
+
+// Handle item selection
+serviceDropdownItems.forEach(item => {
+    item.addEventListener('click', function(e) {
+        e.stopPropagation();
+        
+        const value = this.getAttribute('data-value');
+        const text = this.querySelector('span').textContent;
+        
+        // Update selected text
+        serviceSelectedText.textContent = text;
+        serviceSelectedText.classList.remove('placeholder');
+        serviceSelectedText.classList.add('selected-text');
+        
+        // Update hidden select
+        serviceHiddenSelect.value = value;
+        
+        // Update selected state
+        serviceDropdownItems.forEach(i => i.classList.remove('selected'));
+        this.classList.add('selected');
+        
+        // Close dropdown
+        serviceDropdownMenu.classList.remove('active');
+        serviceDropdownTrigger.classList.remove('active');
+    });
+});
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(e) {
+    if (serviceDropdownMenu && serviceDropdownTrigger) {
+        if (!serviceDropdownTrigger.contains(e.target) && !serviceDropdownMenu.contains(e.target)) {
+            serviceDropdownMenu.classList.remove('active');
+            serviceDropdownTrigger.classList.remove('active');
+        }
+    }
+});
+
+// Close dropdown on escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        if (serviceDropdownMenu?.classList.contains('active')) {
+            serviceDropdownMenu.classList.remove('active');
+            serviceDropdownTrigger?.classList.remove('active');
+        }
+        closeCallbackModal();
+    }
+});
+
+// Handle Form Submission
+document.getElementById('callbackForm')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const submitBtn = document.getElementById('submitBtn');
+    const successMsg = document.getElementById('successMessage');
+    const errorMsg = document.getElementById('errorMessage');
+    
+    // Hide previous messages
+    successMsg.classList.add('hidden');
+    errorMsg.classList.add('hidden');
+    
+    // Show loading state
+    submitBtn.classList.add('loading');
+    submitBtn.querySelector('span').textContent = 'Submitting...';
+    
+    // Get form data
+    const formData = new FormData(this);
+    const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        phone: formData.get('phone'),
+        service: formData.get('service') || 'Not specified',
+        company: 'Digital Marketing Course Page',
+        newsletter: 'No',
+        timestamp: new Date().toLocaleString('en-IN', { 
+            timeZone: 'Asia/Kolkata',
+            dateStyle: 'medium',
+            timeStyle: 'short'
+        }),
+        status: 'New'
+    };
+    
+    try {
+        // Send to SheetDB
+        const response = await fetch(SHEETDB_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ data: [data] })
+        });
+        
+        if (response.ok) {
+            // Success
+            successMsg.classList.remove('hidden');
+            this.reset();
+            
+            // Close modal after 2.5 seconds
+            setTimeout(() => {
+                closeCallbackModal();
+            }, 2500);
+        } else {
+            throw new Error('Submission failed');
+        }
+    } catch (error) {
+        // Error
+        console.error('Error:', error);
+        errorMsg.classList.remove('hidden');
+    } finally {
+        // Reset button state
+        submitBtn.classList.remove('loading');
+        submitBtn.querySelector('span').textContent = 'Submit Now';
+    }
+});
+
+// ===== ORIGINAL PAGE ANIMATIONS =====
+// Accordion Functionality
+function toggleAccordion(button) {
+    const content = button.nextElementSibling;
+    const icon = button.querySelector('.accordion-icon');
+    
+    // Close all other accordions
+    document.querySelectorAll('.accordion-content.active').forEach(el => {
+        if (el !== content) {
+            el.classList.remove('active');
+            el.previousElementSibling.querySelector('.accordion-icon').classList.remove('rotate');
+        }
+    });
+
+    // Toggle current
+    content.classList.toggle('active');
+    icon.classList.toggle('rotate');
+}
+
+// Scroll reveal animation
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+// Counter animations
+function easeOutExpo(t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+function animateCounter(element, target, duration = 2500) {
+    const startTime = performance.now();
+    const suffix = element.dataset.suffix || '';
+    element.classList.add('animating');
+    function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easedProgress = easeOutExpo(progress);
+        const currentValue = Math.floor(easedProgress * target);
+        element.textContent = currentValue + suffix;
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        } else {
+            element.textContent = target + suffix;
+            element.classList.remove('animating');
+            element.classList.add('complete');
+            setTimeout(() => { element.classList.remove('complete'); }, 800);
+        }
+    }
+    requestAnimationFrame(update);
+}
+const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            const container = entry.target;
+            const delay = parseInt(container.dataset.delay) || 0;
+            setTimeout(() => {
+                container.classList.add('visible');
+                const counter = container.querySelector('.counter-display');
+                if (counter && !counter.classList.contains('counted')) {
+                    counter.classList.add('counted');
+                    const target = parseInt(counter.dataset.target);
+                    setTimeout(() => { animateCounter(counter, target, 2500); }, 500);
+                }
+            }, delay);
+            statsObserver.unobserve(container);
+        }
+    });
+}, { threshold: 0.3, rootMargin: '0px 0px -80px 0px' });
+
+const scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('revealed'); } });
+}, { threshold: 0.15, rootMargin: '0px 0px -100px 0px' });
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.stat-card-container').forEach(card => { statsObserver.observe(card); });
+    document.querySelectorAll('.scroll-reveal').forEach(element => { scrollObserver.observe(element); });
+});
+</script>
+
+</body>
+</html>
